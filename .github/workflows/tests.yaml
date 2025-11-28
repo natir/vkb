@@ -1,0 +1,48 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    strategy:
+      matrix:
+        toolchain: [stable, beta, nightly]
+    runs-on:
+      - self-hosted
+      - linux
+      - cad-local
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Install Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          rust-src-dir: crates
+      - name: Run check
+        working-directory: crates
+        run: cargo check --all-targets
+
+  tests:
+    strategy:
+      matrix:
+        toolchain: [stable, beta, nightly]
+    runs-on:
+      - self-hosted
+      - linux
+      - cad-local
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Install Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          rust-src-dir: crates
+      - name: Run tests
+        working-directory: crates
+        run: cargo test --all-features

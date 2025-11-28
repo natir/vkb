@@ -1,0 +1,34 @@
+name: msrv
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  msrv:
+    runs-on:
+      - self-hosted
+      - linux
+      - cad-local
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Get Minimal Support Rust Version
+        id: msrv
+        working-directory: crates
+        run: |
+          msrv=$(grep 'rust-version' Cargo.toml | sed 's/rust-version = \"\([0-9\.]*\)\"/\1/')
+          echo "rust_version=$msrv" >> "$GITHUB_ENV"
+      - name: Check readme
+        working-directory: crates
+        run: grep $rust_version Readme.md
+      - name: Install Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          rust-src-dir: crates
+          toolchain: ${{ env.rust_version }}
+      - name: Run tests
+        working-directory: crates
+        run: cargo test --all-features

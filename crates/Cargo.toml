@@ -1,0 +1,108 @@
+[package]
+name    = "vkb"
+version = "0.1.0"
+authors = [
+	"Pierre Marijon <pierre@marijon.fr>"
+]
+
+description  = "Variant Knowledge Base"
+edition      = "2024"
+rust-version = "1.87"
+
+homepage      = "https://natir.github.io/vkb"
+repository    = "https://github.com/natir/vkb"
+documentation = "https://natir.github.io/vkb"
+
+readme       = "Readme.md"
+license-file = "LICENSE"
+
+
+[lib]
+name = "vkb"
+path = "src/lib.rs"
+
+[[bin]]
+name              = "vkb"
+path              = "src/main.rs"
+required-features = ["bin"]
+
+
+[dependencies]
+## CLI management
+clap                = { version = "4", features = ["derive"], optional = true }
+
+## Error management
+thiserror           = { version = "2" }
+anyhow              = { version = "1" }
+
+## Logging management
+log                 = { version = "0.4" }
+stderrlog           = { version = "0.6" }
+
+## stdio management
+niffler             = { version = "3", default-features = false, features = [] }
+async-compression   = { version = "0.4", features = ["tokio", "all-algorithms"] }
+bstr                = { version = "1" }
+arrow-array         = { version = "56" }
+arrow-csv           = { version = "56" }
+arrow-schema        = { version = "56" }
+parquet             = { version = "56" }
+
+## Iceberg management
+iceberg-rust        = { version = "0.9" }
+iceberg-sql-catalog = { version = "0.9" }
+sqlx                = { version = "0.8", features = ["runtime-tokio", "sqlite"] }
+
+## Multithreading management
+tokio               = { version = "1", features = ["rt-multi-thread"] }
+futures             = { version = "0.3" }
+
+## Web REST API
+rocket              = { version = "0.5", features = ["json"], optional = true }
+serde_json          = { version = "1", optional = true }
+serde               = { version = "1" }
+
+## Request database
+datafusion          = { version = "50", optional = true }
+datafusion_iceberg  = { version = "0.9", optional = true }
+
+## Configuration management
+figment             = { version = "0.10", features = ["toml"] }
+toml                = { version = "0.9", features = ["display", "serde"] }
+
+## Other
+itertools           = { version = "0.14" }
+strum               = { version = "0.27", features = ["derive"] }
+constcat            = { version = "0.6" }
+derive_builder      = { version = "0.20" }
+uuid                = { version = "1", features = ["v3", "v5", "v8"] }
+rustc-hash          = { version = "2" }
+
+[dev-dependencies]
+## Functional test
+assert_cmd = { version = "2" }
+tempfile   = { version = "3" }
+
+## Benchmark management
+criterion  = { version = "0.5" }
+
+
+[features]
+default  = ["bin"]
+bin      = ["dep:clap"]
+request  = ["dep:datafusion", "dep:datafusion_iceberg"]
+rest_api = ["dep:rocket", "dep:serde_json", "request"]
+bench    = []
+
+
+[profile.release]
+lto             = 'thin'
+opt-level       = 3
+overflow-checks = false
+panic           = 'abort'
+incremental     = false
+
+
+[profile.profiling]
+inherits = "release"
+debug    = true

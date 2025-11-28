@@ -1,0 +1,50 @@
+name: lints
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  format:
+    strategy:
+      matrix:
+        toolchain: [stable, beta, nightly]
+    runs-on:
+      - self-hosted
+      - linux
+      - cad-local
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Install Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: rustfmt
+          rust-src-dir: crates
+      - name: Run fmt
+        working-directory: crates
+        run: cargo fmt --all --check
+
+  clippy:
+    strategy:
+      matrix:
+        toolchain: [stable, beta, nightly]
+    runs-on:
+      - self-hosted
+      - linux
+      - cad-local
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+      - name: Install Rust
+        uses: actions-rust-lang/setup-rust-toolchain@v1
+        with:
+          toolchain: ${{ matrix.toolchain }}
+          components: clippy
+          rust-src-dir: crates
+      - name: Run clippy
+        working-directory: crates
+        run: cargo clippy --all-targets -- -D warnings

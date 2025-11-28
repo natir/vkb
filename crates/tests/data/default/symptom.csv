@@ -1,0 +1,11 @@
+sample_name,affected,preindication,hpos,karyotypic_sex
+sample_1,true,Alport syndrome,HP:0000478;HP:0000083;HP:0000407;HP:0000790;HP:0012735,XY
+sample_10,true,Alport syndrome,HP:0000822;HP:0012735;HP:0002094;HP:0000093,XX
+sample_2,true,Marfan syndrome,HP:0001166;HP:0100775;HP:0002435,XY
+sample_3,true,Alport syndrome,HP:0000478;HP:0000083;HP:0000407;HP:0000790;HP:0012735,XY
+sample_4,true,Alport syndrome,HP:0000478;HP:0000083;HP:0000407;HP:0000790;HP:0012735,XY
+sample_5,true,Marfan syndrome,HP:0001166;HP:0100775;HP:0002435,XX
+sample_6,true,Marfan syndrome,HP:0001166;HP:0100775;HP:0002435,XY
+sample_7,true,Marfan syndrome,HP:0004942;HP:0000678;HP:0000268,XY
+sample_8,true,Marfan syndrome,HP:0004942;HP:0000678;HP:0000268,XY
+sample_9,true,Alport syndrome,HP:0000478;HP:0000083;HP:0000407;HP:0000790;HP:0012735,XY
